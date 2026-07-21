@@ -21,10 +21,14 @@ class MemoryAgent(SubAgent):
             return "No relevant information in memory."
         return f"Recall results: {'; '.join(facts)}"
 
-    def run_subtask(self, subtask_description: str, shared_memory: str = "") -> str:
+    async def run_subtask(self, subtask_description: str, shared_memory: str = "") -> str:
+        # Loop implementation
         if "learn" in subtask_description.lower():
-            self.learn(subtask_description.split(":", 1)[-1].strip())
-            return "Learned."
+            fact = subtask_description.split(":", 1)[-1].strip()
+            self.memory.store_fact(fact)
+            return f"Memorized: {fact}"
         elif "recall" in subtask_description.lower():
-            return self.recall(subtask_description.split(":", 1)[-1].strip())
-        return super().run_subtask(subtask_description, shared_memory)
+            query = subtask_description.split(":", 1)[-1].strip()
+            facts = self.memory.retrieve_facts(query)
+            return f"Found: {facts}"
+        return "Unknown memory action."
