@@ -9,7 +9,7 @@ class WalterConfig:
 
     # LLM Provider
     provider: str = "custom_openai"
-    model_chat: str = "auto/claude-opus[1m]"
+    model_chat: str = "auto/claude-opus"
     model_code: str = "qwen2.5-coder:7b"
     model_vision: str = "qwen2.5-vl:7b"
 
