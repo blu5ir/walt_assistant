@@ -6,7 +6,7 @@ class CustomOpenAIProvider(BaseProvider):
     name: str = "custom_openai"
     supports_tools: bool = True
 
-    def __init__(self, model: str = "qwen3:8b", api_key: str = "sk-d7b3cd2521b2371f-8549bd-7cfe3f7e", base_url: str = "http://localhost:20128/v1", **kwargs):
+    def __init__(self, model: str = "auto/claude-opus", api_key: str = "sk-d7b3cd2521b2371f-37d50a-a8a52a78", base_url: str = "http://localhost:20128/v1", **kwargs):
         super().__init__(model=model, api_key=api_key, **kwargs)
         self.client = openai.OpenAI(api_key=api_key, base_url=base_url)
         self.task_model_map: Dict[str, str] = {
