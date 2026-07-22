@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { HologramAvatar } from './Avatar/HologramAvatar';
+import { HologramAvatar } from './components/Avatar/HologramAvatar';
 
 export default function Dashboard() {
   const [thinking, setThinking] = useState(false);

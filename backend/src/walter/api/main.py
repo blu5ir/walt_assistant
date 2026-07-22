@@ -40,7 +40,7 @@ async def chat_endpoint(request: ChatRequest):
         memory_system.add_message("user", request.message)
 
         # Decompose & execute using Planner
-        response = planner.plan_and_execute(request.message)
+        response = await planner.aplan_and_execute(request.message)
 
         # Store response in SQLite history
         memory_system.add_message("assistant", response)

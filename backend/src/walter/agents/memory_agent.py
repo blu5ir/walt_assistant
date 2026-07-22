@@ -4,7 +4,7 @@ Memory Agent — Bridges User Intent and Memory System
 from typing import List
 from ..agents.sub_agent import SubAgent
 from ..providers.base import BaseProvider
-from .engine import MemorySystem
+from ..memory.engine import MemorySystem
 
 class MemoryAgent(SubAgent):
     def __init__(self, provider: BaseProvider, memory_engine: MemorySystem):

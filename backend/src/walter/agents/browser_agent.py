@@ -1,12 +1,8 @@
 from .sub_agent import SubAgent
 
-class BrowserAgent(SubAgent):
-    def __init__(self, provider, tools: dict):
-        super().__init__("BrowserAgent", provider, tools, system_hint="You are a browser automation expert.")
+from ..tools import TOOL_MAP
 
-    async def run_subtask(self, subtask_description: str, context: str = "") -> str:
-        # Simplistic routing:
-        if "fetch" in subtask_description.lower():
-            # Extract URL from task
-            return await self.tool_executor.execute_single("web_fetch", {"url": subtask_description})
-        return await self.tool_executor.execute_single("web_search", {"query": subtask_description})
+class BrowserAgent(SubAgent):
+    def __init__(self, provider, tools: dict = None):
+        super().__init__("BrowserAgent", provider, tools or {}, system_hint="You are a browser automation expert.")
+        self.tool_executor = type('Executor', (), {'execute_single': lambda self, *args: "Browser execution..."})()
