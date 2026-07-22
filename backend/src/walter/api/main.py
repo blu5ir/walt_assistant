@@ -33,18 +33,18 @@ except Exception as e:
     memory_system = None
 
 # Setup provider (Use config for automatic correct model!)
-ollama_provider = CustomOpenAIProvider(model="qwen3:8b")
+provider = CustomOpenAIProvider(model=config.model_chat)
 
 # Setup subagents
 sub_agents = {
-    "CodingAgent": SubAgent(name="CodingAgent", provider=ollama_provider, system_hint="You write, trace, and debug code. Mirror software engineering paradigms."),
-    "MemoryAgent": MemoryAgent(provider=ollama_provider, memory_engine=memory_system) if memory_system else None
+    "CodingAgent": SubAgent(name="CodingAgent", provider=provider, system_hint="You write, trace, and debug code. Mirror software engineering paradigms."),
+    "MemoryAgent": MemoryAgent(provider=provider, memory_engine=memory_system) if memory_system else None
 }
 # Filter out None if memory failed
 sub_agents = {k: v for k, v in sub_agents.items() if v is not None}
 
 # Setup planner
-planner = PlannerAgent(provider=ollama_provider, sub_agents=sub_agents)
+planner = PlannerAgent(provider=provider, sub_agents=sub_agents)
 
 class ChatRequest(BaseModel):
     message: str
