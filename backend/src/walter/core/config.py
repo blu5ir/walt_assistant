@@ -8,11 +8,10 @@ class WalterConfig:
     """Central configuration for Walter AI."""
 
     # LLM Provider
-    provider: str = "ollama"
-    model_chat: str = "qwen3:8b"
+    provider: str = "custom_openai"
+    model_chat: str = "qwen2.5:3b"
     model_code: str = "qwen2.5-coder:7b"
     model_vision: str = "qwen2.5-vl:7b"
-    ollama_host: str = "http://localhost:11434"
 
     # Voice
     wake_word: str = "walter"
